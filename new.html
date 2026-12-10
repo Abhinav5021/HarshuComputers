@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harshu Computers | Yeola — IT Sales, Custom PCs, CCTV &amp; Chip-Level Repair</title>
+  <meta name="description" content="Harshu Computers in Yeola (Manmad Road). Authorized sales, custom PC builds, refurbished &amp; new laptops, CCTV installation, printer refilling, and chip-level repair." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet" />
+  <style>
+    /* ======================================================================
+       HARSHU COMPUTERS (YEOLA) — ALL-IN-ONE LANDING PAGE (HTML + CSS + JS)
+       Theme: Slate Navy & Warm Amber/Gold with Ambient Motion & Floating Cards
+       ====================================================================== */
+    :root {
+      --navy-dark: #0a101d;
+      --navy-mid: #111c30;
+      --navy-card: #16233b;
+      --surface-light: #f5f7fb;
+      --surface-white: #ffffff;
+      --amber: #e59417;
+      --amber-light: #fbbf24;
+      --amber-dark: #b46906;
+      --gold: #d4a017;
+      --gold-light: #f2cf66;
+      --ink-dark: #0f172a;
+      --ink-muted: #475569;
+      --ink-light: #f1f5f9;
+      --ink-light-muted: #94a3b8;
+      --line-light: #e2e8f0;
+      --line-dark: rgba(251, 191, 36, 0.25);
+      --radius: 14px;
+      --shadow-sm: 0 6px 18px rgba(10, 16, 29, 0.06);
+      --shadow-lg: 0 24px 48px rgba(4, 8, 16, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink-dark);
+      background-color: var(--surface-light);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .text-amber {
+      color: var(--amber-light);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber-dark);
+      margin-bottom: 8px;
+    }
+
+    .section-navy .eyebrow {
+      color: var(--amber-light);
+    }
+
+    /* Ambient Background Motion */
+    .ambient-bg {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .ambient-grid {
+      position: absolute;
+      inset: -48px;
+      background-image:
+        linear-gradient(to right, rgba(251, 191, 36, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      animation: gridDrift 28s linear infinite;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.24;
+      animation: orbFloat 13s ease-in-out infinite alternate;
+    }
+
+    .orb-amber {
+      width: 360px;
+      height: 360px;
+      background: var(--amber);
+      top: -80px;
+      right: 5%;
+    }
+
+    .orb-cyan {
+      width: 300px;
+      height: 300px;
+      background: #0284c7;
+      bottom: -80px;
+      left: 6%;
+      animation-delay: -6s;
+    }
+
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(24px, -22px) scale(1.06); }
+      100% { transform: translate(-18px, 16px) scale(0.96); }
+    }
+
+    @keyframes gridDrift {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(48px, 48px, 0); }
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Top Bar */
+    .top-bar {
+      background: #060911;
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 8px 0;
+    }
+
+    .top-bar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .top-bar-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .top-bar-links a {
+      color: var(--amber-light);
+      font-weight: 600;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(10, 16, 29, 0.92);
+      backdrop-filter: blur(12px);
+      color: var(--ink-light);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--line-dark);
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .navbar.scrolled {
+      box-shadow: 0 10px 30px rgba(4, 8, 16, 0.5);
+      border-bottom-color: rgba(251, 191, 36, 0.45);
+    }
+
+    .nav-inner {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* HC Brand Emblem */
+    .brand-emblem {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #050505;
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 16px rgba(212, 160, 23, 0.28);
+      flex-shrink: 0;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .brand:hover .brand-emblem {
+      transform: rotate(-6deg) scale(1.04);
+      box-shadow: 0 0 22px rgba(242, 207, 102, 0.42);
+    }
+
+    .brand-emblem-ring {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(242, 207, 102, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-emblem span {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      letter-spacing: -0.03em;
+    }
+
+    .brand-emblem.large {
+      width: 84px;
+      height: 84px;
+      border-width: 3px;
+      margin: 0 auto 14px;
+      animation: gentleBob 5s ease-in-out infinite;
+    }
+
+    .brand-emblem.large .brand-emblem-ring {
+      width: 68px;
+      height: 68px;
+    }
+
+    .brand-emblem.large span {
+      font-size: 2.1rem;
+    }
+
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .brand-text small {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--amber-light);
+      letter-spacing: 0.08em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:not(.btn):hover {
+      color: var(--amber-light);
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .mobile-toggle span {
+      width: 24px;
+      height: 2px;
+      background: var(--amber-light);
+      display: block;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-amber {
+      background: linear-gradient(135deg, var(--amber-light) 0%, var(--amber) 60%, var(--amber-dark) 100%);
+      color: #090d16;
+      font-weight: 700;
+      box-shadow: 0 8px 22px rgba(229, 148, 23, 0.26);
+    }
+
+    .btn-amber:hover {
+      box-shadow: 0 12px 28px rgba(251, 191, 36, 0.36);
+    }
+
+    .btn-amber-outline {
+      border-color: var(--amber-light);
+      color: var(--amber-light);
+      padding: 8px 16px;
+      font-size: 0.85rem;
+    }
+
+    .btn-amber-outline:hover {
+      background: rgba(251, 191, 36, 0.14);
+    }
+
+    .btn-navy {
+      background: var(--navy-card);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: #e2e8f0;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .full-width {
+      width: 100%;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      background: radial-gradient(circle at top right, #182a48 0%, var(--navy-dark) 66%);
+      color: var(--ink-light);
+      padding: 76px 0 86px;
+      border-bottom: 2px solid var(--amber);
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.88fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid var(--line-dark);
+      color: var(--amber-light);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      animation: pulseRing 2s infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      font-weight: 800;
+      line-height: 1.18;
+      margin-bottom: 18px;
+      color: #ffffff;
+    }
+
+    .hero-subtitle {
+      color: #cbd5e1;
+      font-size: 1.02rem;
+      max-width: 600px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .hero-metrics {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--amber-light);
+    }
+
+    .metric span {
+      font-size: 0.78rem;
+      color: var(--ink-light-muted);
+    }
+
+    .metric-divider {
+      width: 1px;
+      height: 32px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Hero Visual & Floating Callout Cards */
+    .hero-visual {
+      position: relative;
+      padding: 18px 0;
+    }
+
+    .floating-chip {
+      position: absolute;
+      z-index: 4;
+      background: rgba(17, 28, 48, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 10px 14px;
+      box-shadow: 0 14px 28px rgba(4, 8, 16, 0.45);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .chip-top {
+      top: -4px;
+      right: 12px;
+      animation: floatCardA 6.5s ease-in-out infinite;
+    }
+
+    .chip-bottom {
+      bottom: -6px;
+      left: -10px;
+      animation: floatCardB 7.5s ease-in-out infinite;
+    }
+
+    .chip-bottom strong {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--amber-light);
+    }
+
+    .chip-bottom small {
+      display: block;
+      font-size: 0.7rem;
+      color: #cbd5e1;
+      font-weight: 400;
+    }
+
+    .chip-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber-light);
+      box-shadow: 0 0 10px var(--amber);
+    }
+
+    .chip-icon {
+      font-size: 1.1rem;
+    }
+
+    @keyframes floatCardA {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes floatCardB {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(7px); }
+    }
+
+    /* Hero Interactive Showcase Card */
+    .hero-card {
+      position: relative;
+      z-index: 2;
+      background: var(--navy-mid);
+      border: 1px solid var(--line-dark);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      transition: transform 0.22s ease, border-color 0.25s ease;
+      will-change: transform;
+    }
+
+    .hero-card-header {
+      background: #070c16;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.76rem;
+    }
+
+    .status-pill {
+      color: #4ade80;
+      font-weight: 600;
+    }
+
+    .status-pill.closed {
+      color: var(--amber-light);
+    }
+
+    .domain-tag {
+      color: var(--amber-light);
+      font-family: monospace;
+    }
+
+    .hero-card-body {
+      padding: 24px;
+    }
+
+    .mode-switcher {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: rgba(7, 12, 22, 0.65);
+      padding: 5px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .mode-btn {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 7px 6px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--amber);
+      color: #090d16;
+      font-weight: 700;
+    }
+
+    .hero-card-body h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .hero-card-body p {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      margin-bottom: 18px;
+    }
+
+    .quick-highlights {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: #f8fafc;
+      margin-bottom: 22px;
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 10px;
+    }
+
+    .card-cta-stack {
+      display: grid;
+      gap: 10px;
+    }
+
+    /* Sections */
+    .section {
+      position: relative;
+      padding: 78px 0;
+      overflow: hidden;
+    }
+
+    .section-navy {
+      background: var(--navy-dark);
+      color: var(--ink-light);
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--ink-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--surface-white);
+      border: 1px solid var(--line-light);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.22s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .service-card:hover {
+      border-color: var(--amber);
+      transform: translateY(-6px);
+      box-shadow: 0 16px 32px rgba(10, 16, 29, 0.1);
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--navy-mid);
+      border: 1px solid var(--line-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 18px;
+      transition: transform 0.25s ease;
+    }
+
+    .service-card:hover .service-icon {
+      transform: scale(1.08) rotate(-4deg);
+    }
+
+    .service-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin-bottom: 20px;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--amber-dark);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      transition: transform 0.18s ease;
+    }
+
+    .link-btn:hover {
+      transform: translateX(4px);
+    }
+
+    /* Why Us Section */
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .why-text h2 {
+      font-size: clamp(1.6rem, 2.7vw, 2.15rem);
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+
+    .why-text > p {
+      color: #cbd5e1;
+      margin-bottom: 28px;
+    }
+
+    .pillars {
+      display: grid;
+      gap: 18px;
+    }
+
+    .pillar {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .pillar:hover {
+      border-color: rgba(251, 191, 36, 0.35);
+      background: rgba(251, 191, 36, 0.05);
+    }
+
+    .pillar-num {
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: #090d16;
+      background: var(--amber-light);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .pillar h4 {
+      font-size: 1rem;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .pillar p {
+      font-size: 0.88rem;
+      color: var(--ink-light-muted);
+    }
+
+    .why-panel {
+      background: var(--navy-mid);
+      border: 1px solid var(--line-dark);
+      border-radius: 18px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .emblem-showcase h3 {
+      letter-spacing: 0.06em;
+      color: #ffffff;
+    }
+
+    .emblem-showcase .tagline {
+      color: var(--amber-light);
+      font-size: 0.85rem;
+      margin-bottom: 24px;
+    }
+
+    .social-links {
+      display: grid;
+      gap: 12px;
+    }
+
+    .social-btn {
+      display: block;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.85rem;
+      color: #f1f5f9;
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .social-btn:hover {
+      border-color: var(--amber-light);
+      color: var(--amber-light);
+      transform: translateY(-2px);
+    }
+
+    /* Reviews */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .review-card {
+      background: var(--surface-white);
+      border: 1px solid var(--line-light);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .review-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--amber);
+    }
+
+    .stars {
+      color: var(--amber);
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .review-card p {
+      font-size: 0.92rem;
+      color: var(--ink-dark);
+      margin-bottom: 18px;
+    }
+
+    .reviewer strong {
+      display: block;
+      font-size: 0.9rem;
+    }
+
+    .reviewer span {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    /* Footer */
+    .footer {
+      background: #060911;
+      color: #cbd5e1;
+      padding-top: 60px;
+      border-top: 2px solid var(--amber);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 44px;
+    }
+
+    .footer-desc {
+      font-size: 0.88rem;
+      color: var(--ink-light-muted);
+      margin-top: 14px;
+    }
+
+    .footer-col h4 {
+      color: var(--amber-light);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    .footer-col p,
+    .footer-links li {
+      font-size: 0.86rem;
+      margin-bottom: 8px;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links a:hover,
+    .footer-col a:hover {
+      color: var(--amber-light);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--ink-light-muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 8, 16, 0.76);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 460px;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      animation: modalPop 0.24s ease-out;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.2rem;
+    }
+
+    .modal-close {
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .modal-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #334155;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--amber);
+    }
+
+    /* Responsive & Reduced Motion */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .why-grid {
+        grid-template-columns: 1fr;
+      }
+      .services-grid,
+      .reviews-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .chip-bottom {
+        left: 10px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .top-bar {
+        display: none;
+      }
+      .mobile-toggle {
+        display: flex;
+      }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 74px;
+        left: 0;
+        right: 0;
+        background: var(--navy-dark);
+        flex-direction: column;
+        padding: 20px;
+        border-bottom: 1px solid var(--line-dark);
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .services-grid,
+      .reviews-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .floating-chip {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-orb,
+      .ambient-grid,
+      .pulse-dot,
+      .floating-chip,
+      .brand-emblem.large {
+        animation: none !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement Strip -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <span>📍 Manmad Road, Near Samarth Mobile, Yeola, Maharashtra 423401</span>
+      <div class="top-bar-links">
+        <span>🕒 Open Daily: 9:00 AM – 9:00 PM</span>
+        <a href="tel:+919322003958">📞 +91 93220 03958</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header / Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <div class="brand-emblem" aria-label="Harshu Computers Logo">
+          <div class="brand-emblem-ring">
+            <span>HC</span>
+          </div>
+        </div>
+        <div class="brand-text">
+          <strong>HARSHU COMPUTERS</strong>
+          <small>YEOLA • IT HARDWARE &amp; CHIP-LEVEL CARE</small>
+        </div>
+      </a>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">Why Us</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Visit Store</a>
+        <a href="https://wa.me/919322003958?text=Hello%20Harshu%20Computers%20Yeola%2C%20I%20would%20like%20to%20enquire%20about%20a%20product%20or%20service." target="_blank" rel="noopener" class="btn btn-amber-outline nav-cta">
+          WhatsApp Enquiry
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="ambient-orb orb-amber"></div>
+      <div class="ambient-orb orb-cyan"></div>
+      <div class="ambient-grid"></div>
+    </div>
+
+    <div class="container hero-grid">
+      <div class="hero-content reveal">
+        <div class="badge">
+          <span class="pulse-dot"></span>
+          <span>Official Web Presence • harshucomputers.co.in</span>
+        </div>
+        <h1>
+          Your Trusted IT Hardware &amp; <span class="text-amber">Chip-Level Repair</span> Partner in Yeola
+        </h1>
+        <p class="hero-subtitle">
+          From brand-new &amp; certified refurbished laptops to custom workstations, CCTV surveillance, printer servicing, and advanced motherboard repairs — complete IT solutions under one roof on Manmad Road.
+        </p>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn-amber" id="openEnquiryBtn">
+            Shop &amp; Request Quote →
+          </button>
+          <a href="#services" class="btn btn-navy">
+            Explore Our Services
+          </a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric">
+            <strong>100%</strong>
+            <span>Genuine Hardware &amp; Spares</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric">
+            <strong>Same-Day</strong>
+            <span>Diagnostics &amp; Toner Refill</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric">
+            <strong>Yeola</strong>
+            <span>On-Site &amp; In-Store Support</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Storefront Card + Interactive Focus Switcher + Floating Cards -->
+      <div class="hero-visual reveal">
+        <div class="floating-chip chip-top" aria-hidden="true">
+          <span class="chip-dot"></span>
+          <span>Chip-Level IC &amp; BIOS Lab</span>
+        </div>
+
+        <div class="hero-card" id="tiltCard">
+          <div class="hero-card-header">
+            <span class="status-pill" id="storeStatusPill">Checking Store Hours...</span>
+            <span class="domain-tag">harshucomputers.co.in</span>
+          </div>
+
+          <div class="hero-card-body">
+            <div class="mode-switcher" role="tablist" aria-label="Highlight focus">
+              <button type="button" class="mode-btn active" data-mode="store">Store Update</button>
+              <button type="button" class="mode-btn" data-mode="laptops">Laptops &amp; PCs</button>
+              <button type="button" class="mode-btn" data-mode="cctv">Repair &amp; CCTV</button>
+            </div>
+
+            <h3 id="cardTitle">Full E-Commerce &amp; Customer Portal Launching Soon</h3>
+            <p id="cardDesc">
+              We are upgrading our digital storefront with online product reservations, live repair tracking, and instant digital warranty bills. Meanwhile, our Yeola showroom is open daily for sales and service.
+            </p>
+
+            <ul class="quick-highlights" id="cardHighlights">
+              <li>✔ New &amp; Certified Refurbished Laptops</li>
+              <li>✔ Custom Gaming, Office &amp; Editing PCs</li>
+              <li>✔ Chip-Level Laptop &amp; Desktop Repair</li>
+              <li>✔ Home, Shop &amp; Farm CCTV Installation</li>
+            </ul>
+
+            <div class="card-cta-stack">
+              <a id="cardWhatsappBtn" href="https://wa.me/919322003958?text=Hi%20Harshu%20Computers%2C%20please%20share%20latest%20laptop%20%2F%20PC%20details." target="_blank" rel="noopener" class="btn btn-amber full-width">
+                💬 Chat on WhatsApp
+              </a>
+              <a href="https://maps.app.goo.gl/d5reLEfyrSWDuVv77" target="_blank" rel="noopener" class="btn btn-ghost full-width">
+                📍 Get Directions on Google Maps ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="floating-chip chip-bottom" aria-hidden="true">
+          <span class="chip-icon">🛡️</span>
+          <div>
+            <strong>Store Warranty &amp; Support</strong>
+            <small>Manmad Road, Yeola</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Specialized IT Services Section -->
+  <section id="services" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">WHAT WE DO</span>
+        <h2>Complete IT Sales &amp; Technical Services in Yeola</h2>
+        <p>Reliable hardware solutions tailored for students, home users, clinics, shops, and businesses across Yeola &amp; surrounding areas.</p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card reveal">
+          <div class="service-icon">💻</div>
+          <h3>New &amp; Refurbished Laptops</h3>
+          <p>Wide range of Dell, HP, Lenovo, and Asus laptops for students, professionals, and businesses—tested and backed by store warranty.</p>
+          <button class="link-btn" onclick="openModalWithService('New / Refurbished Laptop')">Enquire Availability →</button>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-icon">🖥️</div>
+          <h3>Custom PC Builds</h3>
+          <p>Tailor-made desktop setups for office billing, graphic design, video editing, and gaming with genuine components and neat cable management.</p>
+          <button class="link-btn" onclick="openModalWithService('Custom PC Build')">Request PC Quote →</button>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-icon">🔬</div>
+          <h3>Chip-Level Motherboard Repair</h3>
+          <p>Precision diagnostics, IC replacement, BIOS reprogramming, hinge &amp; screen replacement, and liquid-damage recovery.</p>
+          <button class="link-btn" onclick="openModalWithService('Chip-Level Repair')">Book Repair Checkup →</button>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-icon">📹</div>
+          <h3>CCTV &amp; Security Systems</h3>
+          <p>HD &amp; IP camera installations for homes, retail stores, warehouses, and farms with mobile live-view configuration.</p>
+          <button class="link-btn" onclick="openModalWithService('CCTV Installation')">Schedule Site Visit →</button>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-icon">🖨️</div>
+          <h3>Printer Sales &amp; Toner Refilling</h3>
+          <p>Laser &amp; inkjet printer sales, fast cartridge/toner refilling, drum replacement, and paper-jam servicing.</p>
+          <button class="link-btn" onclick="openModalWithService('Printer Sales / Refilling')">Book Printer Service →</button>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-icon">🌐</div>
+          <h3>Networking &amp; Accessories</h3>
+          <p>Wi-Fi routers, LAN cabling, SSD/RAM upgrades, keyboards, mice, UPS backups, and licensed software setup.</p>
+          <button class="link-btn" onclick="openModalWithService('Networking & Accessories')">Ask For Accessories →</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Harshu Computers -->
+  <section id="about" class="section section-navy">
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="ambient-orb orb-amber"></div>
+    </div>
+
+    <div class="container why-grid">
+      <div class="why-text reveal">
+        <span class="eyebrow">WHY HARSHU COMPUTERS</span>
+        <h2>Honest Advice, Transparent Pricing &amp; Local Support You Can Count On</h2>
+        <p>
+          Buying a computer or repairing an essential work laptop shouldn't involve guesswork. At Harshu Computers, Yeola, every recommendation is matched to your actual workload and budget.
+        </p>
+        <div class="pillars">
+          <div class="pillar">
+            <span class="pillar-num">01</span>
+            <div>
+              <h4>Component-Level Expertise</h4>
+              <p>We repair boards at the chip level whenever possible—saving you the cost of expensive full motherboard replacements.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <span class="pillar-num">02</span>
+            <div>
+              <h4>Post-Sale Warranty &amp; Digital Records</h4>
+              <p>Clear billing, verified serial records, and direct local warranty support right here in Yeola.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <span class="pillar-num">03</span>
+            <div>
+              <h4>Quick Turnaround</h4>
+              <p>In-stock SSDs, RAM, chargers, and printer consumables ensure minimal downtime for your home or office.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="why-panel reveal">
+        <div class="emblem-showcase">
+          <div class="brand-emblem large">
+            <div class="brand-emblem-ring">
+              <span>HC</span>
+            </div>
+          </div>
+          <h3>HARSHU COMPUTERS</h3>
+          <p class="tagline">Manmad Road • Yeola</p>
+        </div>
+        <div class="social-links">
+          <a href="https://www.instagram.com/harshucomputers.yeola/" target="_blank" rel="noopener" class="social-btn">
+            📸 Follow us on Instagram
+          </a>
+          <a href="https://maps.app.goo.gl/d5reLEfyrSWDuVv77" target="_blank" rel="noopener" class="social-btn">
+            ⭐ View Our Google Business Profile
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Reviews Section -->
+  <section id="reviews" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">CUSTOMER TRUST</span>
+        <h2>What Yeola Customers Say About Us</h2>
+        <p>Feedback from students, families, and local business owners we serve every day.</p>
+      </div>
+
+      <div class="reviews-grid">
+        <div class="review-card reveal">
+          <div class="stars">★★★★★</div>
+          <p>"Purchased a refurbished Dell laptop for college work. Genuine battery backup, clean condition, and great local support in Yeola."</p>
+          <div class="reviewer">
+            <strong>Rahul Patil</strong>
+            <span>Student • Yeola</span>
+          </div>
+        </div>
+
+        <div class="review-card reveal">
+          <div class="stars">★★★★★</div>
+          <p>"Installed 4 CCTV cameras at our shop on Manmad Road. Very neat wiring and clear mobile viewing setup. Highly recommended."</p>
+          <div class="reviewer">
+            <strong>Kiran Kulkarni</strong>
+            <span>Business Owner • Yeola</span>
+          </div>
+        </div>
+
+        <div class="review-card reveal">
+          <div class="stars">★★★★★</div>
+          <p>"My dead laptop motherboard was repaired at the chip level within two days at a very reasonable price. Honest service."</p>
+          <div class="reviewer">
+            <strong>Pratiksha Pawar</strong>
+            <span>Teacher • Yeola</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Store Location & Contact Footer -->
+  <footer id="contact" class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <div class="brand-emblem">
+            <div class="brand-emblem-ring">
+              <span>HC</span>
+            </div>
+          </div>
+          <div class="brand-text">
+            <strong>HARSHU COMPUTERS</strong>
+            <small>harshucomputers.co.in</small>
+          </div>
+        </div>
+        <p class="footer-desc">
+          Your one-stop destination in Yeola for laptops, custom PCs, CCTV security, printer refilling, and chip-level computer repair.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Store Address</h4>
+        <p>Harshu Computers,<br />Manmad Road, Near Samarth Mobile,<br />Erandgaon Jeur Area, Yeola,<br />Dist. Nashik, Maharashtra 423401</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact &amp; Hours</h4>
+        <p><strong>Phone / WhatsApp:</strong><br /><a href="tel:+919322003958">+91 93220 03958</a></p>
+        <p><strong>Store Timings:</strong><br />Monday – Sunday: 9:00 AM – 9:00 PM</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#services">IT Services</a></li>
+          <li><a href="https://maps.app.goo.gl/d5reLEfyrSWDuVv77" target="_blank" rel="noopener">Google Maps Location ↗</a></li>
+          <li><a href="https://www.instagram.com/harshucomputers.yeola/" target="_blank" rel="noopener">Instagram (@harshucomputers.yeola) ↗</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© <span id="currentYear"></span> Harshu Computers, Yeola. All rights reserved.</span>
+      <span>Powered by <strong>KulswaminiTech</strong></span>
+    </div>
+  </footer>
+
+  <!-- Quick Enquiry / Quote Modal -->
+  <div class="modal-backdrop" id="enquiryModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">INSTANT WHATSAPP QUOTE</span>
+          <h3 id="modalTitle">Enquire About Products or Service</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close modal">✕</button>
+      </div>
+
+      <form id="enquiryForm" class="modal-form">
+        <div class="form-group">
+          <label for="custName">Your Name *</label>
+          <input type="text" id="custName" required placeholder="Enter your full name" />
+        </div>
+
+        <div class="form-group">
+          <label for="custPhone">Mobile Number *</label>
+          <input type="tel" id="custPhone" required placeholder="e.g., 98230 XXXXX" />
+        </div>
+
+        <div class="form-group">
+          <label for="serviceType">Looking For *</label>
+          <select id="serviceType">
+            <option value="New / Refurbished Laptop">New / Refurbished Laptop</option>
+            <option value="Custom PC Build">Custom PC Build</option>
+            <option value="Chip-Level Repair">Chip-Level Motherboard / Laptop Repair</option>
+            <option value="CCTV Installation">CCTV Camera Installation</option>
+            <option value="Printer Sales / Refilling">Printer Sales / Toner Refilling</option>
+            <option value="Networking & Accessories">Computer Accessories / SSD / RAM Upgrade</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="custNotes">Requirement / Budget / Issue Details</label>
+          <textarea id="custNotes" rows="3" placeholder="Tell us what you need (e.g., i5 laptop under ₹30,000 or HP laptop not powering on)..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-amber full-width">
+          Send Enquiry via WhatsApp →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // ======================================================================
+    // HARSHU COMPUTERS (YEOLA) — INTERACTIVITY & DYNAMIC CARD CONTROLLER
+    // ======================================================================
+    const CARD_MODES = {
+      store: {
+        title: 'Full E-Commerce & Customer Portal Launching Soon',
+        desc: 'We are upgrading our digital storefront with online product reservations, live repair tracking, and instant digital warranty bills. Meanwhile, our Yeola showroom is open daily for sales and service.',
+        highlights: [
+          '✔ New & Certified Refurbished Laptops',
+          '✔ Custom Gaming, Office & Editing PCs',
+          '✔ Chip-Level Laptop & Desktop Repair',
+          '✔ Home, Shop & Farm CCTV Installation'
+        ],
+        waText: 'Hi%20Harshu%20Computers%2C%20please%20share%20latest%20laptop%20%2F%20PC%20details.'
+      },
+      laptops: {
+        title: 'Laptops & Custom Desktops Built for Yeola',
+        desc: 'Student laptops, business notebooks, and custom-built desktops assembled with tested parts and backed by clear store warranty.',
+        highlights: [
+          '✔ Dell, HP, Lenovo & Asus Options',
+          '✔ Office Billing, Editing & Gaming Rigs',
+          '✔ SSD, RAM & Battery Upgrades Available',
+          '✔ Honest Budget Guidance at Manmad Road'
+        ],
+        waText: 'Hi%20Harshu%20Computers%2C%20I%20want%20details%20on%20Laptops%20%2F%20Custom%20PC%20builds.'
+      },
+      cctv: {
+        title: 'Chip-Level Repair, CCTV & Printer Support',
+        desc: 'Fast diagnostics and reliable installation for homes, shops, clinics, and farms across Yeola.',
+        highlights: [
+          '✔ Motherboard IC, BIOS & Screen Repair',
+          '✔ HD & IP CCTV with Mobile Live View',
+          '✔ Laser Toner Refilling & Drum Service',
+          '✔ On-Site Support Around Yeola'
+        ],
+        waText: 'Hi%20Harshu%20Computers%2C%20I%20need%20help%20with%20Repair%20%2F%20CCTV%20%2F%20Printer%20service.'
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Copyright Year
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // 2. Live Store Open/Closed Status (IST: 9:00 AM - 9:00 PM)
+      const statusPill = document.getElementById('storeStatusPill');
+      if (statusPill) {
+        const istHour = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' })).getHours();
+        if (istHour >= 9 && istHour < 21) {
+          statusPill.textContent = '● Open Now in Yeola (Till 9:00 PM)';
+          statusPill.classList.remove('closed');
+        } else {
+          statusPill.textContent = '● Store Closed (Opens 9:00 AM)';
+          statusPill.classList.add('closed');
+        }
+      }
+
+      // 3. Interactive Hero Card Mode Switcher
+      const modeButtons = document.querySelectorAll('.mode-btn');
+      const cardTitle = document.getElementById('cardTitle');
+      const cardDesc = document.getElementById('cardDesc');
+      const cardHighlights = document.getElementById('cardHighlights');
+      const cardWhatsappBtn = document.getElementById('cardWhatsappBtn');
+
+      modeButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          modeButtons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const data = CARD_MODES[btn.dataset.mode];
+          if (!data) return;
+          cardTitle.textContent = data.title;
+          cardDesc.textContent = data.desc;
+          cardHighlights.innerHTML = data.highlights.map(item => `<li>${item}</li>`).join('');
+          cardWhatsappBtn.href = `https://wa.me/919322003958?text=${data.waText}`;
+        });
+      });
+
+      // 4. Sticky Navbar Shadow
+      const navbar = document.getElementById('navbar');
+      if (navbar) {
+        window.addEventListener('scroll', () => {
+          navbar.classList.toggle('scrolled', window.scrollY > 18);
+        }, { passive: true });
+      }
+
+      // 5. Mobile Menu Toggle
+      const mobileToggle = document.getElementById('mobileToggle');
+      const navLinks = document.getElementById('navLinks');
+      if (mobileToggle && navLinks) {
+        mobileToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+        navLinks.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => navLinks.classList.remove('open'));
+        });
+      }
+
+      // 6. Scroll Reveal Observer
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && revealEls.length) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry, idx) => {
+            if (entry.isIntersecting) {
+              setTimeout(() => entry.target.classList.add('is-visible'), Math.min(idx * 60, 240));
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+        revealEls.forEach(el => observer.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add('is-visible'));
+      }
+
+      // 7. Subtle 3D Tilt on Hero Card (Desktop)
+      const tiltCard = document.getElementById('tiltCard');
+      if (tiltCard && window.matchMedia('(pointer: fine)').matches) {
+        tiltCard.addEventListener('mousemove', (e) => {
+          const rect = tiltCard.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          tiltCard.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-3px)`;
+        });
+        tiltCard.addEventListener('mouseleave', () => {
+          tiltCard.style.transform = '';
+        });
+      }
+
+      // 8. Enquiry Modal & WhatsApp Forwarding
+      const modal = document.getElementById('enquiryModal');
+      const openBtn = document.getElementById('openEnquiryBtn');
+      const closeBtn = document.getElementById('closeModalBtn');
+
+      if (openBtn && modal) {
+        openBtn.addEventListener('click', () => {
+          modal.classList.add('active');
+          modal.setAttribute('aria-hidden', 'false');
+        });
+      }
+      if (closeBtn && modal) closeBtn.addEventListener('click', closeModal);
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal && modal.classList.contains('active')) closeModal();
+      });
+
+      const enquiryForm = document.getElementById('enquiryForm');
+      if (enquiryForm) {
+        enquiryForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('custName').value.trim();
+          const phone = document.getElementById('custPhone').value.trim();
+          const service = document.getElementById('serviceType').value;
+          const notes = document.getElementById('custNotes').value.trim();
+
+          const message =
+            `Hello Harshu Computers (Yeola),%0A` +
+            `*Website Enquiry (harshucomputers.co.in)*%0A` +
+            `• *Name:* ${encodeURIComponent(name)}%0A` +
+            `• *Mobile:* ${encodeURIComponent(phone)}%0A` +
+            `• *Requirement:* ${encodeURIComponent(service)}%0A` +
+            (notes ? `• *Details:* ${encodeURIComponent(notes)}` : '');
+
+          window.open(`https://wa.me/919322003958?text=${message}`, '_blank', 'noopener');
+          closeModal();
+          enquiryForm.reset();
+        });
+      }
+    });
+
+    function openModalWithService(serviceName) {
+      const modal = document.getElementById('enquiryModal');
+      const select = document.getElementById('serviceType');
+      if (select) select.value = serviceName;
+      if (modal) {
+        modal.classList.add('active');
+        modal.setAttribute('aria-hidden', 'false');
+      }
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('enquiryModal');
+      if (modal) {
+        modal.classList.remove('active');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+    }
+  </script>
+</body>
+</html>
