@@ -15,7 +15,7 @@
   <style>
     /* ======================================================================
        HARSHU COMPUTERS (YEOLA) — LAUNCHING SOON LANDING PAGE (SINGLE FILE)
-       Features: Majestic Red-Gold-Black Curtains • Launch Pop-Up • Feature Explorer
+       Features: Launch Pop-Up Banner • Feature Explorer • Storefront Preview
        ====================================================================== */
     :root {
       --bg-page: #f7f6f2;
@@ -49,10 +49,6 @@
       overflow-x: hidden;
     }
 
-    body.curtain-lock {
-      overflow: hidden;
-    }
-
     a {
       color: inherit;
       text-decoration: none;
@@ -63,138 +59,6 @@
       max-width: 1160px;
       margin: 0 auto;
       padding: 0 20px;
-    }
-
-    /* ======================================================================
-       MAJESTIC CRIMSON RED, GOLD & OBSIDIAN BLACK VELVET CURTAINS
-       ====================================================================== */
-    .curtain-stage {
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      pointer-events: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    /* Top Royal Pelmet / Valance Bar */
-    .curtain-valance {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 22px;
-      z-index: 4;
-      background: linear-gradient(180deg, #09090b 0%, #4a0812 55%, #8b1122 88%, #e5b836 100%);
-      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.65);
-      transition: transform 2.2s cubic-bezier(0.25, 0.85, 0.25, 1), opacity 1.8s ease;
-    }
-
-    .curtain-stage.open .curtain-valance {
-      transform: translateY(-105%);
-      opacity: 0;
-    }
-
-    .curtain-panel {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 50.6%;
-      /* Deep Royal Crimson Red, Obsidian Black Shadows & Warm Gold Sheen Folds */
-      background-image:
-        radial-gradient(ellipse at 50% 25%, rgba(229, 184, 54, 0.16) 0%, transparent 65%),
-        repeating-linear-gradient(90deg,
-          #0c090a 0px,
-          #3b070e 16px,
-          #7f101f 34px,
-          #a31629 48px,
-          #c99714 52px,
-          #7f101f 58px,
-          #2b050a 76px,
-          #0a0809 92px);
-      background-size: 100% 100%, 184px 100%;
-      transition: transform 2.45s cubic-bezier(0.25, 0.85, 0.25, 1);
-      will-change: transform;
-    }
-
-    /* Gold Embroidered Inner Edge & Fringe Trim */
-    .curtain-panel::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 10px;
-      background: linear-gradient(180deg,
-          #f2cf66 0%,
-          #b8830c 25%,
-          #f2cf66 50%,
-          #9e6e06 75%,
-          #f2cf66 100%);
-    }
-
-    .curtain-left {
-      left: 0;
-      box-shadow: inset -28px 0 55px rgba(0, 0, 0, 0.78), 14px 0 38px rgba(0, 0, 0, 0.65);
-    }
-
-    .curtain-left::after {
-      right: 0;
-      border-left: 1px solid #09090b;
-    }
-
-    .curtain-right {
-      right: 0;
-      box-shadow: inset 28px 0 55px rgba(0, 0, 0, 0.78), -14px 0 38px rgba(0, 0, 0, 0.65);
-    }
-
-    .curtain-right::after {
-      left: 0;
-      border-right: 1px solid #09090b;
-    }
-
-    .curtain-stage.open .curtain-left {
-      transform: translateX(-103%);
-    }
-
-    .curtain-stage.open .curtain-right {
-      transform: translateX(103%);
-    }
-
-    .curtain-center-badge {
-      position: relative;
-      z-index: 3;
-      text-align: center;
-      color: #ffffff;
-      padding: 28px 38px;
-      background: radial-gradient(circle at top, #1f1215 0%, #0b0c0f 85%);
-      border: 2px solid var(--accent-gold-bright);
-      border-radius: 18px;
-      box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.8),
-        0 0 0 6px rgba(127, 16, 31, 0.45);
-      transition: opacity 0.85s ease, transform 0.85s ease;
-    }
-
-    .curtain-stage.open .curtain-center-badge {
-      opacity: 0;
-      transform: scale(0.9);
-    }
-
-    .curtain-center-badge strong {
-      display: block;
-      font-size: 1.12rem;
-      letter-spacing: 0.15em;
-      color: var(--accent-gold-bright);
-      margin-top: 12px;
-    }
-
-    .curtain-center-badge span {
-      display: block;
-      font-size: 0.82rem;
-      color: #e2e8f0;
-      margin-top: 5px;
     }
 
     /* Launching Soon Pop-Up Banner inside Hero */
@@ -208,11 +72,6 @@
       border-radius: 12px;
       padding: 10px 16px;
       margin-bottom: 18px;
-      opacity: 0;
-      transform: scale(0.84) translateY(14px);
-    }
-
-    .launch-popup.pop-in {
       animation: popBounce 0.85s cubic-bezier(0.22, 1.28, 0.36, 1) forwards;
     }
 
@@ -1164,25 +1023,7 @@
   </style>
 </head>
 
-<body class="curtain-lock">
-
-  <!-- ======================================================================
-       MAJESTIC RED, GOLD & BLACK VELVET CURTAIN OPENING OVERLAY
-       ====================================================================== -->
-  <div class="curtain-stage" id="curtainStage" aria-hidden="true">
-    <div class="curtain-valance"></div>
-    <div class="curtain-panel curtain-left"></div>
-    <div class="curtain-panel curtain-right"></div>
-    <div class="curtain-center-badge">
-      <div class="hc-mark" style="margin: 0 auto;">
-        <div class="hc-mark-inner">
-          <span>HC</span>
-        </div>
-      </div>
-      <strong>HARSHU COMPUTERS • YEOLA</strong>
-      <span>Grand Digital Storefront Launching Soon</span>
-    </div>
-  </div>
+<body>
 
   <!-- Top Strip -->
   <div class="top-strip">
@@ -1254,9 +1095,6 @@
           <a href="#coming-soon" class="btn btn-outline">
             Explore What's Coming
           </a>
-          <button type="button" class="btn btn-outline" id="replayCurtainBtn" title="Replay Curtain Opening">
-            Replay Intro
-          </button>
         </div>
 
         <div class="stats-strip">
@@ -1719,41 +1557,12 @@
       }
     };
 
-    function runCurtainOpening() {
-      const stage = document.getElementById('curtainStage');
-      const popup = document.getElementById('launchPopup');
-      if (!stage) return;
-
-      document.body.classList.add('curtain-lock');
-      stage.classList.remove('open');
-      if (popup) popup.classList.remove('pop-in');
-
-      // Hold the majestic red-gold-black curtain briefly, then part slowly over 2.45s
-      setTimeout(() => {
-        stage.classList.add('open');
-        setTimeout(() => {
-          document.body.classList.remove('curtain-lock');
-        }, 1400);
-        setTimeout(() => {
-          if (popup) popup.classList.add('pop-in');
-        }, 1250);
-      }, 1100);
-    }
-
     document.addEventListener('DOMContentLoaded', () => {
-      // 1. Trigger Slow Curtain Opening + Pop-Up Banner
-      runCurtainOpening();
-
-      const replayBtn = document.getElementById('replayCurtainBtn');
-      if (replayBtn) {
-        replayBtn.addEventListener('click', runCurtainOpening);
-      }
-
-      // 2. Copyright Year
+      // 1. Copyright Year
       const yearSpan = document.getElementById('yearSpan');
       if (yearSpan) yearSpan.textContent = new Date().getFullYear();
 
-      // 3. Store Hours Indicator (IST: 9:00 AM - 9:00 PM)
+      // 2. Store Hours Indicator (IST: 9:00 AM - 9:00 PM)
       const hoursTag = document.getElementById('hoursTag');
       if (hoursTag) {
         const istHour = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' })).getHours();
@@ -1766,7 +1575,7 @@
         }
       }
 
-      // 4. Interactive "What's Coming Soon" Feature Explorer
+      // 3. Interactive "What's Coming Soon" Feature Explorer
       const tabs = document.querySelectorAll('.preview-tab');
       const stageBox = document.getElementById('previewStage');
       tabs.forEach(tab => {
@@ -1794,7 +1603,7 @@
         });
       });
 
-      // 5. Scroll Reveal for Sections
+      // 4. Scroll Reveal for Sections
       const revealEls = document.querySelectorAll('.reveal-up');
       if ('IntersectionObserver' in window && revealEls.length) {
         const obs = new IntersectionObserver((entries, observer) => {
@@ -1810,7 +1619,7 @@
         revealEls.forEach(el => el.classList.add('visible'));
       }
 
-      // 6. Mobile Nav Toggle
+      // 5. Mobile Nav Toggle
       const menuBtn = document.getElementById('menuBtn');
       const navMenu = document.getElementById('navMenu');
       if (menuBtn && navMenu) {
@@ -1820,7 +1629,7 @@
         });
       }
 
-      // 7. Quote Modal & WhatsApp Forwarding
+      // 6. Quote Modal & WhatsApp Forwarding
       const modal = document.getElementById('quoteModal');
       const openBtn = document.getElementById('openQuoteBtn');
       const closeBtn = document.getElementById('closeQuoteBtn');
